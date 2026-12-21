@@ -1,5 +1,6 @@
 import About from "../components/About";
 import Contact from "../components/Contact";
+import Experience from "../components/Experience";
 import Footer from "../components/Footer";
 import { HeroSection } from "../components/HeroSection";
 import Navbar from "../components/Navbar";
@@ -14,6 +15,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <About />
+      <Experience />
       <Testimonial />
       <Skills />
       <PracticeProjects />
