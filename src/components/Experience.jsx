@@ -38,6 +38,7 @@ export default function Experience() {
           {jobs.map((job) => (
             <div
               key={job.company}
+              data-reveal
               className="w-full lg:w-[45%] rounded-2xl p-6 bg-[#1a1f2b]/80 backdrop-blur-lg border border-[#0092ca]/20 hover:border-[#0092ca] transition-transform transform hover:scale-105 duration-500 text-white"
             >
               <h3 className="text-xl font-semibold mb-2">{job.role}</h3>

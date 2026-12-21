@@ -7,19 +7,19 @@ import maazKhan from "../assets/images/maaz khan.webp";
 const Testimonial = () => {
   return (
     <div className="w-full py-[30px] pt-[8rem] px-[10px] relative ">
-      <div className=" w-[300px]  lg:w-full max-w-[1100px] mx-auto border-2 border-[#0092ca4D] border-t-0 border-b-0 ">
+      <div className="w-full max-w-[1100px] mx-auto border-2 border-[#0092ca4D] border-t-0 border-b-0 ">
         <div
           className="section-heading text-clip
         flex flex-col justify-center items-center"
         >
           <SplitText
             text="WHAT MY CLIENTS SAY"
-            className="text-[20px]  lg:text-5xl font-bold text-white mb-5 mx-4 "
+            className="text-3xl lg:text-5xl font-bold text-white mb-5 mx-4"
             delay={50}
             duration={0.3}
           />
           <SplitText
-            text="Lets Hear What My Satisfied Clients Say"
+            text="Let’s Hear What My Satisfied Clients Say"
             delay={100}
             duration={0.6}
             className="text-[13px] lg:text-2xl mx-4"
@@ -44,7 +44,7 @@ const Testimonial = () => {
                     EMAIL MARKETING EXPERT
                   </p>
                 </div>
-                <p className="text-textLight text-justify">
+                <p className="text-gray-300 text-center leading-relaxed max-w-[440px]">
                   I hired a web designer before Atta who charged more but didn’t
                   deliver what I wanted. Felt like the vision I had for the
                   website was completely off. Then I found Atta, and he nailed
@@ -72,7 +72,7 @@ const Testimonial = () => {
                     WEB SEO EXPERT
                   </p>
                 </div>
-                <p className="text-textLight text-justify">
+                <p className="text-gray-300 text-center leading-relaxed max-w-[440px]">
                   Atta helped me with some quick PHP work on my website through
                   cPanel. It wasn’t a big project, but he understood what I
                   needed right away, created the necessary files, and added the

@@ -66,7 +66,7 @@ export default function Contact() {
                 ref={(el) => (socialItemsRef.current[index] = el)} // Assigning the reference
                 className="
                   social-item
-                  lg:w-[7%] md:w-[5%]  w-[20%]
+                  w-16 h-16
                   p-3
                   rounded-full
                   bg-[#242320]

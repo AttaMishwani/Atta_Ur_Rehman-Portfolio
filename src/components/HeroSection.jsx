@@ -40,7 +40,7 @@ export const HeroSection = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[700px] overflow-hidden">
+    <div className="relative w-full min-h-[640px] lg:min-h-[700px] overflow-hidden">
       {/* Background DotGrid */}
       <div className="absolute inset-0 z-0">
         <DotGrid
@@ -73,13 +73,13 @@ export const HeroSection = () => {
 
             <h1
               ref={introHeading}
-              className="lg:text-5xl mt-4 md:text-5xl sm:text-4xl font-semibold xs:text-[18px]"
+              className="mt-4 text-3xl sm:text-4xl md:text-5xl font-semibold"
             >
               I'm Atta Ur Rehman,
             </h1>
             <h2
               ref={introHeading2}
-              className="lg:text-3xl mt-4 md:text-2xl text-[#0092ca] sm:text-2xl font-semibold xs:text-[18px]"
+              className="mt-3 text-lg sm:text-2xl lg:text-3xl text-[#0092ca] font-semibold"
             >
               FRONT END DEVELOPER
             </h2>
@@ -111,7 +111,13 @@ export const HeroSection = () => {
                 </StarBorder>
               </a>
 
-              <a href="#contact">
+              <div
+                onClick={() =>
+                  document
+                    .getElementById("contact")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
                 <StarBorder
                   as="button"
                   className="p-btn text-white border-[#0092ca] border-2 transition-all duration-300 font-medium rounded-lg text-sm px-4 py-2"
@@ -120,7 +126,7 @@ export const HeroSection = () => {
                 >
                   CONTACT ME
                 </StarBorder>
-              </a>
+              </div>
             </div>
           </div>
         </div>

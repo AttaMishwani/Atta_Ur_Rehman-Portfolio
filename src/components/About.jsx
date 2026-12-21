@@ -48,7 +48,7 @@ export default function About() {
           ABOUT ME
         </h2>
         <div className="about-left-right flex flex-wrap gap-10 justify-center lg:justify-center">
-          <div className="about-left relative w-full sm:w-full md:w-full lg:w-[65%] grid items-center">
+          <div className="about-left relative w-full sm:w-full md:w-full lg:w-[65%] grid items-center px-2 py-6 md:px-0 md:py-0">
             <BiSolidQuoteLeft className="quote-left hover:text-[#0092ca]" />
             <p className="about-text text-[18px] text-center">
               Hi, I'm <span className="text-[#0092ca]">Atta Ur Rehman</span>, a

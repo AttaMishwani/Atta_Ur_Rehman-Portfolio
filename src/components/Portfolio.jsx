@@ -173,7 +173,7 @@ export default function Portfolio() {
             <div
               key={index}
               ref={(el) => (pRef.current[index] = el)}
-              className="p-item relative rounded-2xl sm:p-2 md:p-2 lg:p-6 p-2 bg-[#1a1f2b]/80 backdrop-blur-lg border border-[#0092ca]/20 transition-transform transform hover:scale-105 duration-500 min-h-[490px] lg:w-[32%] md:w-[45%] sm:w-[100%] text-white"
+              className="p-item flex flex-col relative rounded-2xl sm:p-2 md:p-2 lg:p-6 p-2 bg-[#1a1f2b]/80 backdrop-blur-lg border border-[#0092ca]/20 transition-transform transform hover:scale-105 duration-500 min-h-[490px] lg:w-[32%] md:w-[45%] sm:w-[100%] text-white"
             >
               {/* Badge */}
               {project.realWorldProject && (
@@ -190,7 +190,7 @@ export default function Portfolio() {
                     <img
                       src={img}
                       alt={`Project ${index + 1} Screenshot ${i + 1}`}
-                      className="rounded-lg w-full h-[100%] object-cover"
+                      className="rounded-lg w-full h-52 object-cover object-top"
                     />
                   ),
                   title: "",
@@ -203,11 +203,11 @@ export default function Portfolio() {
               />
 
               {/* Project details */}
-              <div className="mt-4">
+              <div className="mt-4 flex flex-col flex-1">
                 <h2 className="text-xl font-semibold mb-2">{project.title}</h2>
                 <p className="text-sm text-gray-300 mb-4">{project.desc}</p>
 
-                <div className="flex flex-row gap-1 justify-center">
+                <div className="mt-auto flex flex-row flex-wrap gap-1 justify-center">
                   <a
                     href={project.live}
                     target="_blank"

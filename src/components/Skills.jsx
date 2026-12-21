@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React from "react";
 import reactImg from "../assets/images/reactJs.png";
 import reduxToolkit from "../assets/images/redux.png";
 import js from "../assets/images/js.png";
@@ -10,237 +10,116 @@ import git from "../assets/images/git.png";
 import github from "../assets/images/github (1).png";
 import gsapicon from "../assets/images/gsap (2).webp";
 import firebase from "../assets/images/firebase (2).png";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { FaRegCircle } from "react-icons/fa";
-import { FaRegStar } from "react-icons/fa6";
-import { FaCode } from "react-icons/fa";
-import { FaHtml5 } from "react-icons/fa";
-import CurvedLoop from "../reactBits/CurvedLoop";
 
-gsap.registerPlugin(ScrollTrigger);
+import {
+  SiExpress,
+  SiGraphql,
+  SiMongodb,
+  SiNodedotjs,
+  SiPrisma,
+  SiReactrouter,
+  SiShopify,
+} from "react-icons/si";
+
+const groups = [
+  {
+    title: "LANGUAGES & FRONTEND",
+    items: [
+      { name: "REACT JS", image: reactImg },
+      { name: "JAVASCRIPT", image: js },
+      { name: "HTML", image: HTML },
+      { name: "CSS", image: css },
+      { name: "TAILWIND CSS", image: tailwindCss },
+      { name: "BOOTSTRAP", image: bootstrap },
+      { name: "REDUX TOOLKIT", image: reduxToolkit },
+      { name: "GSAP", image: gsapicon },
+    ],
+  },
+  {
+    title: "SHOPIFY APP DEVELOPMENT",
+    items: [
+      { name: "SHOPIFY APPS", Icon: SiShopify, color: "#95bf47" },
+      { name: "GRAPHQL", Icon: SiGraphql, color: "#e535ab" },
+      { name: "REACT ROUTER", Icon: SiReactrouter, color: "#f44250" },
+      { name: "PRISMA ORM", Icon: SiPrisma, color: "#ffffff" },
+    ],
+    tags: [
+      "Theme App Extensions",
+      "Admin UI Extensions",
+      "Admin GraphQL API",
+      "Storefront GraphQL API",
+      "Polaris Web Components",
+      "Webhooks",
+    ],
+  },
+  {
+    title: "BACKEND & DATABASES",
+    items: [
+      { name: "NODE JS", Icon: SiNodedotjs, color: "#5fa04e" },
+      { name: "EXPRESS JS", Icon: SiExpress, color: "#ffffff" },
+      { name: "MONGODB", Icon: SiMongodb, color: "#47a248" },
+      { name: "FIREBASE", image: firebase },
+    ],
+    tags: ["REST APIs", "SQL Databases", "JWT Authentication", "Supabase"],
+  },
+  {
+    title: "TOOLS",
+    items: [
+      { name: "GIT", image: git },
+      { name: "GITHUB", image: github },
+    ],
+  },
+];
 
 export default function Skills() {
-  const skills = [
-    { name: "REACT JS", image: reactImg },
-    { name: "REDUX TOOLKIT", image: reduxToolkit },
-    { name: "JAVASCRIPT", image: js },
-    { name: "TAILWIND CSS", image: tailwindCss },
-    { name: "BOOTSTRAP", image: bootstrap },
-    { name: "CSS", image: css },
-    { name: "HTML", image: HTML },
-    { name: "GIT", image: git },
-    { name: "GITHUB", image: github },
-  ];
-
-  const librarysFrameworks = [
-    { name: "REDUX TOOLKIT", image: reduxToolkit },
-    { name: "TAILWIND CSS", image: tailwindCss },
-    { name: "BOOTSTRAP", image: bootstrap },
-    { name: "GSAP", image: gsapicon },
-  ];
-
-  const tools = [
-    { name: "GIT", image: git },
-    { name: "GITHUB", image: github },
-  ];
-
-  const languages = [
-    { name: "REACT JS", image: reactImg },
-    { name: "JAVASCRIPT", image: js },
-    { name: "CSS", image: css },
-    { name: "HTML", image: HTML },
-  ];
-
-  const backend = [{ name: "FIREBASE", image: firebase }];
-
-  const languagesRef = useRef([]);
-  const libsFramesRef = useRef([]);
-  const toolsRef = useRef([]);
-  const backendRef = useRef([]);
-
-  useGSAP(() => {
-    languagesRef.current.forEach((item, index) => {
-      if (item) {
-        gsap.from(item, {
-          opacity: 0,
-          duration: 1,
-          delay: index * 0.2,
-          scrollTrigger: {
-            trigger: item,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      }
-    });
-  }, []);
-
-  useGSAP(() => {
-    libsFramesRef.current.forEach((item, index) => {
-      if (item) {
-        gsap.from(item, {
-          opacity: 0,
-          duration: 1,
-          delay: index * 0.2,
-          scrollTrigger: {
-            trigger: item,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      }
-    });
-  }, []);
-
-  useGSAP(() => {
-    toolsRef.current.forEach((item, index) => {
-      if (item) {
-        gsap.from(item, {
-          opacity: 0,
-          duration: 1,
-          delay: index * 0.2,
-          scrollTrigger: {
-            trigger: item,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      }
-    });
-  }, []);
-
-  useGSAP(() => {
-    backendRef.current.forEach((item, index) => {
-      if (item) {
-        gsap.from(item, {
-          opacity: 0,
-          duration: 1,
-          delay: index * 0.2,
-          scrollTrigger: {
-            trigger: item,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      }
-    });
-  }, []);
-
   return (
-    <div className="w-full relative py-[10px] pt-[8rem] px-[10px] mb-36">
-      <div
-        id="skills"
-        className="max-w-[300px] z-10 sm:max-w-[500px] md:max-w-[700px] lg:max-w-[1200px] py-[10px] relative mx-auto text-center "
-      >
-        {/* Floating Icons (no changes here) */}
-        <FaRegStar className="text-[#0092ca] absolute rotate-12 text-2xl top-[10%] right-[60%] opacity-30" />
-        <FaRegCircle className="text-[#0092ca] absolute text-2xl top-[20%] left-[10%] opacity-30" />
-        <FaRegCircle className="text-[#0092ca] absolute text-2xl bottom-[20%] right-[10%] opacity-30" />
-        <FaRegCircle className="text-[#0092ca] absolute text-2xl top-[20%] right-[40%] opacity-30" />
-        <FaRegStar className="text-[#0092ca] absolute rotate-45 text-2xl top-[30%] left-[35%] opacity-30" />
-        <FaRegStar className="text-[#0092ca] absolute rotate-12 text-2xl top-[50%] right-[35%] opacity-30" />
-        <FaCode className="text-[#0092ca] absolute text-2xl bottom-[20%] left-[20%] opacity-30" />
-        <FaCode className="text-[#0092ca] absolute text-2xl top-[20%] right-[20%] opacity-30" />
-        <FaHtml5 className="text-[#0092ca] absolute rotate-6 text-3xl bottom-[20%] right-[20%] opacity-30" />
-        <FaHtml5 className="text-[#0092ca] absolute rotate-6 text-3xl top-[20%] left-[20%] opacity-30" />
-
-        <h2 className="text-5xl md:text-4xl lg:text-5xl font-bold text-white mb-10 ">
+    <div className="w-full py-[30px] pt-[8rem] px-[10px]">
+      <div id="skills" className="max-w-[1100px] mx-auto text-center">
+        <h2 className="text-4xl lg:text-5xl font-bold text-white mb-10">
           SKILLS
         </h2>
 
-        {/* LANGUAGES */}
-        <h2 className="sm:text-1xl md:text-2xl lg:text-3xl font-bold text-white mb-6 mt-20 text-center">
-          LANGUAGES
-        </h2>
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          {languages.map((skill, index) => (
-            <div
-              key={index}
-              ref={(el) => (languagesRef.current[index] = el)}
-              className="skill-box bg-[#1a1f2b]/70 backdrop-blur-lg border border-[#0092ca]/20 hover:border-[#0092ca] transition-transform transform hover:scale-105 duration-300 rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col items-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.125rem)] lg:w-[calc(20%-1.2rem)]"
-            >
-              <img
-                src={skill.image}
-                alt={skill.name}
-                className="w-16 md:w-20 lg:w-24 mb-4"
-              />
-              <h3 className="text-lg md:text-xl lg:text-2xl font-semibold text-white text-center">
-                {skill.name}
-              </h3>
+        {groups.map((group) => (
+          <div key={group.title} className="mt-12 first-of-type:mt-0">
+            <h3 className="text-lg md:text-2xl font-bold text-white mb-6">
+              {group.title}
+            </h3>
+            <div className="flex flex-wrap justify-center gap-3 md:gap-5 max-w-[880px] mx-auto">
+              {group.items.map(({ name, image, Icon, color }, index) => (
+                <div
+                  key={name}
+                  data-reveal
+                  style={{ animationDelay: `${(index % 4) * 0.1}s` }}
+                  className="skill-box w-[calc(50%-0.4rem)] sm:w-[180px] lg:w-[200px] flex flex-col items-center justify-center gap-4 rounded-2xl p-6 bg-[#1a1f2b]/70 border border-[#0092ca]/20 hover:border-[#0092ca] transition duration-300 hover:-translate-y-1"
+                >
+                  {Icon ? (
+                    <Icon className="w-16 h-16" style={{ color }} aria-hidden />
+                  ) : (
+                    <img src={image} alt="" className="w-16 h-16 object-contain" />
+                  )}
+                  <p className="text-sm md:text-base font-semibold text-white">
+                    {name}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-
-        {/* LIBRARIES AND FRAMEWORKS */}
-        <h2 className="sm:text-1xl md:text-2xl lg:text-3xl font-bold text-white mb-6 mt-20 text-center">
-          LIBRARIES AND FRAMEWORKS
-        </h2>
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          {librarysFrameworks.map((skill, index) => (
-            <div
-              key={index}
-              ref={(el) => (libsFramesRef.current[index] = el)}
-              className="skill-box bg-[#1a1f2b]/70 backdrop-blur-lg border border-[#0092ca]/20 hover:border-[#0092ca] transition-transform transform hover:scale-105 duration-300 rounded-2xl p-6 flex flex-col items-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.125rem)] lg:w-[calc(20%-1.2rem)]"
-            >
-              <img
-                src={skill.image}
-                alt={skill.name}
-                className="w-16 md:w-20 lg:w-24 mb-4"
-              />
-              <h3 className="text-lg md:text-xl lg:text-lg font-semibold text-white text-center whitespace-nowrap">
-                {skill.name}
-              </h3>
-            </div>
-          ))}
-        </div>
-
-        {/* TOOLS */}
-        <h2 className="sm:text-1xl md:text-2xl lg:text-3xl font-bold text-white mb-6 mt-20 text-center">
-          TOOLS
-        </h2>
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          {tools.map((skill, index) => (
-            <div
-              key={index}
-              ref={(el) => (toolsRef.current[index] = el)}
-              className="skill-box bg-[#1a1f2b]/70 backdrop-blur-lg border border-[#0092ca]/20 hover:border-[#0092ca] transition-transform transform hover:scale-105 duration-300 rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col items-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.125rem)] lg:w-[calc(20%-1.2rem)]"
-            >
-              <img
-                src={skill.image}
-                alt={skill.name}
-                className="w-16 md:w-20 lg:w-24 mb-4"
-              />
-              <h3 className="text-lg md:text-xl lg:text-2xl font-semibold text-white text-center">
-                {skill.name}
-              </h3>
-            </div>
-          ))}
-        </div>
-
-        {/* BACKEND SERVICES */}
-        <h2 className="sm:text-1xl md:text-2xl lg:text-3xl font-bold text-white mb-6 mt-20 text-center">
-          BACKEND SERVICES
-        </h2>
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-          {backend.map((skill, index) => (
-            <div
-              key={index}
-              ref={(el) => (backendRef.current[index] = el)}
-              className="skill-box bg-[#1a1f2b]/70 backdrop-blur-lg border border-[#0092ca]/20 hover:border-[#0092ca] transition-transform transform hover:scale-105 duration-300 rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col items-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.125rem)] lg:w-[calc(20%-1.2rem)]"
-            >
-              <img
-                src={skill.image}
-                alt={skill.name}
-                className="w-16 md:w-20 lg:w-24 mb-4"
-              />
-              <h3 className="text-lg md:text-xl lg:text-2xl font-semibold text-white text-center">
-                {skill.name}
-              </h3>
-            </div>
-          ))}
-        </div>
+            {group.tags && (
+              <ul
+                data-reveal
+                className="mt-5 flex flex-wrap justify-center gap-2 max-w-[860px] mx-auto"
+              >
+                {group.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full px-4 py-2 text-sm text-gray-200 border border-[#0092ca]/30 bg-[#0092ca]/10 transition-colors duration-300 hover:bg-[#0092ca]/30"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

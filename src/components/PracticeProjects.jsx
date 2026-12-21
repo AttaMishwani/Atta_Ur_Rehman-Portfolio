@@ -43,10 +43,15 @@ const PracticeProjects = () => {
           {ProjectDetailarray.map((project) => (
             <div
               key={project.id}
+              data-reveal
               className="flex flex-col lg:flex-row border-2 border-[#0092ca] bg-[#191C24] text-white rounded-xl overflow-hidden shadow-lg"
             >
               <div className="lg:w-1/2">
-                <img src={project.image} alt="" />
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
 
               <div className="lg:w-1/2 p-6 flex flex-col justify-between">
@@ -59,7 +64,7 @@ const PracticeProjects = () => {
                     )}
                     <h3 className="text-2xl font-bold">{project.title}</h3>
                   </div>
-                  <p className="text-gray-300">
+                  <p className="text-gray-300 line-clamp-6">
                     {project.shortDescription.length > 400
                       ? project.shortDescription.slice(0, 400) + "..."
                       : project.shortDescription}
@@ -69,7 +74,7 @@ const PracticeProjects = () => {
                 <div className="mt-4 flex flex-wrap gap-3">
                   <button
                     onClick={() => openProject(project.id)}
-                    className="bg-[#0092ca]  text-white px-5 py-2 rounded-lg transition duration-200"
+                    className="bg-[#0092ca]  text-white px-5 py-2 rounded-lg transition duration-200 hover:bg-[#007bab] hover:-translate-y-0.5"
                   >
                     Read Details
                   </button>

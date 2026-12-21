@@ -1,3 +1,4 @@
+import useReveal from "../useReveal";
 import About from "../components/About";
 import Contact from "../components/Contact";
 import Experience from "../components/Experience";
@@ -10,6 +11,8 @@ import Skills from "../components/Skills";
 import Testimonial from "../components/Testimonial";
 
 export default function Home() {
+  useReveal();
+
   return (
     <>
       <Navbar />
