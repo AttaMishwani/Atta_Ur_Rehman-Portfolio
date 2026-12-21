@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import portrait from "../assets/images/portrait.jpg";
+import { Hero, Journey } from "./Journey";
 import launchdesk from "../assets/images/launchdesk/launchdesk.webp";
 import ahmed from "../assets/images/ahmedwajid2.png";
-import { jobs, links, sites, skills } from "./data";
+import { jobs, links, skills } from "./data";
 
-const NAV = ["About", "Experience", "Work", "Skills", "Contact"];
+const NAV = ["About", "Experience", "Work", "Apps", "Skills", "Contact"];
 
 const go = (id) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -79,21 +79,6 @@ function Header() {
   );
 }
 
-// A full-page screenshot that pans down its page on hover (see .shot in CSS).
-function Shot({ image, title, href }) {
-  return (
-    <a
-      className="shot"
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Visit ${title}`}
-    >
-      <img src={image} alt={`${title} full page`} loading="lazy" />
-    </a>
-  );
-}
-
 function ProjectLinks({ live, code }) {
   return (
     <p className="plinks">
@@ -135,41 +120,22 @@ export default function Site() {
       <Header />
 
       <main id="top">
-        <section className="wrap hero">
-          <div className="hero-copy">
-            <h1>
-              {["I build apps", "for Shopify", "and the web."].map(
-                (line, n) => (
-                  <span className="line" key={line}>
-                    <span style={{ animationDelay: `${n * 0.09}s` }}>
-                      {line}
-                    </span>
-                  </span>
-                )
-              )}
-            </h1>
-            <p>
-              I’m Atta, a developer from Pakistan working with React, Node.js
-              and the Shopify APIs.
-            </p>
-            <div className="actions">
-              <button type="button" className="btn" onClick={() => go("work")}>
-                See my work
-              </button>
-              <a
-                className="btn ghost"
-                href={links.resume}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Resume
-              </a>
-            </div>
+        <Hero>
+          <p>I build apps for Shopify and the web.</p>
+          <div className="actions">
+            <button type="button" className="btn" onClick={() => go("work")}>
+              See my work
+            </button>
+            <a
+              className="btn ghost"
+              href={links.resume}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Resume
+            </a>
           </div>
-          <figure className="portrait">
-            <img src={portrait} alt="Atta Ur Rehman" />
-          </figure>
-        </section>
+        </Hero>
 
         <div className="ticker" aria-hidden="true">
           <div>
@@ -191,7 +157,7 @@ export default function Site() {
         <section id="experience" className="wrap section">
           <h2 data-reveal>Experience</h2>
           {jobs.map((job) => (
-            <article className="job" key={job.company} data-reveal>
+            <article className="job" key={job.company}>
               <p className="when">{job.period}</p>
               <div>
                 <h3>{job.role}</h3>
@@ -206,7 +172,9 @@ export default function Site() {
           ))}
         </section>
 
-        <section id="work" className="wrap section">
+        <Journey />
+
+        <section id="apps" className="wrap section">
           <h2 data-reveal>Apps I’ve built</h2>
           <div className="apps">
             <article className="app" data-reveal>
@@ -248,28 +216,6 @@ export default function Site() {
                 code="https://github.com/AttaMishwani/SMS---School-Managment-System"
               />
             </article>
-          </div>
-
-          <h2 className="second" data-reveal>
-            Websites
-          </h2>
-          <p className="hint" data-reveal>
-            Real pages. Point at one to scroll through it.
-          </p>
-          <div className="sites">
-            {sites.map((site) => (
-              <article className="site" key={site.title} data-reveal>
-                <Shot image={site.image} title={site.title} href={site.live} />
-                <div className="site-info">
-                  <h3>
-                    {site.title}
-                    {site.tag && <small>{site.tag}</small>}
-                  </h3>
-                  <p>{site.text}</p>
-                  <ProjectLinks live={site.live} code={site.code} />
-                </div>
-              </article>
-            ))}
           </div>
         </section>
 
