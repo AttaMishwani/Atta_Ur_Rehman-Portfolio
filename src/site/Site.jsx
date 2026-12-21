@@ -25,8 +25,25 @@ function useReveal() {
   }, []);
 }
 
+function useActiveSection() {
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(
+          (e) => e.isIntersecting && setActive(e.target.id)
+        ),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    document.querySelectorAll("section").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return active;
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
   const jump = (label) => {
     setOpen(false);
     go(label.toLowerCase());
@@ -39,7 +56,12 @@ function Header() {
         </button>
         <nav className={open ? "nav open" : "nav"}>
           {NAV.map((label) => (
-            <button type="button" key={label} onClick={() => jump(label)}>
+            <button
+              type="button"
+              key={label}
+              className={active === label.toLowerCase() ? "active" : ""}
+              onClick={() => jump(label)}
+            >
               {label}
             </button>
           ))}
@@ -58,7 +80,7 @@ function Header() {
 }
 
 // Cycles through a project's screenshots while the pointer is over it.
-function Shots({ images, title }) {
+function Shots({ images, title, href }) {
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);
   useEffect(() => {
@@ -72,8 +94,12 @@ function Shots({ images, title }) {
     };
   }, [hover, images.length]);
   return (
-    <div
+    <a
       className="shot"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Visit ${title}`}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
@@ -86,7 +112,7 @@ function Shots({ images, title }) {
           loading="lazy"
         />
       ))}
-    </div>
+    </a>
   );
 }
 
@@ -206,13 +232,18 @@ export default function Site() {
           <h2 data-reveal>Apps I’ve built</h2>
           <div className="apps">
             <article className="app" data-reveal>
-              <div className="app-art">
+              <a
+                className="app-art"
+                href="https://attamishwani.github.io/LaunchDesk/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <img
                   src={launchdesk}
                   alt="LaunchDesk job board screen"
                   loading="lazy"
                 />
-              </div>
+              </a>
               <h3>LaunchDesk</h3>
               <p>
                 A job portal where recruiters post jobs and job seekers search
@@ -247,7 +278,7 @@ export default function Site() {
           <div className="sites">
             {sites.map((site) => (
               <article className="site" key={site.title} data-reveal>
-                <Shots images={site.images} title={site.title} />
+                <Shots images={site.images} title={site.title} href={site.live} />
                 <div className="site-info">
                   <h3>
                     {site.title}
