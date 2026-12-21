@@ -79,20 +79,8 @@ function Header() {
   );
 }
 
-// Cycles through a project's screenshots while the pointer is over it.
-function Shots({ images, title, href }) {
-  const [i, setI] = useState(0);
-  const [hover, setHover] = useState(false);
-  useEffect(() => {
-    if (!hover) return setI(0);
-    const step = () => setI((n) => (n + 1) % images.length);
-    const first = setTimeout(step, 350);
-    const timer = setInterval(step, 1500);
-    return () => {
-      clearTimeout(first);
-      clearInterval(timer);
-    };
-  }, [hover, images.length]);
+// A full-page screenshot that pans down its page on hover (see .shot in CSS).
+function Shot({ image, title, href }) {
   return (
     <a
       className="shot"
@@ -100,18 +88,8 @@ function Shots({ images, title, href }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`Visit ${title}`}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
     >
-      {images.map((src, n) => (
-        <img
-          key={src}
-          src={src}
-          alt={n === 0 ? `${title} screenshot` : ""}
-          className={n === i ? "on" : ""}
-          loading="lazy"
-        />
-      ))}
+      <img src={image} alt={`${title} full page`} loading="lazy" />
     </a>
   );
 }
@@ -275,10 +253,13 @@ export default function Site() {
           <h2 className="second" data-reveal>
             Websites
           </h2>
+          <p className="hint" data-reveal>
+            Real pages. Point at one to scroll through it.
+          </p>
           <div className="sites">
             {sites.map((site) => (
               <article className="site" key={site.title} data-reveal>
-                <Shots images={site.images} title={site.title} href={site.live} />
+                <Shot image={site.image} title={site.title} href={site.live} />
                 <div className="site-info">
                   <h3>
                     {site.title}
@@ -358,9 +339,12 @@ export default function Site() {
                 GitHub
               </a>
             </div>
-            <p className="legal">
-              © {new Date().getFullYear()} Atta Ur Rehman
-            </p>
+            <div className="legal">
+              <p>© {new Date().getFullYear()} Atta Ur Rehman</p>
+              <button type="button" onClick={() => go("top")}>
+                Back to top
+              </button>
+            </div>
           </div>
         </section>
       </main>

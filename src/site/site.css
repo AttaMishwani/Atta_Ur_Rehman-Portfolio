@@ -95,7 +95,7 @@ section[id] { scroll-margin-top: -1rem; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* about: the paragraph inks in as it is scrolled */
-.statement { font: 500 clamp(1.8rem, 4vw, 3.1rem)/1.22 var(--display); letter-spacing: -0.025em; max-width: 24ch; }
+.statement { font: 500 clamp(1.8rem, 4vw, 3.1rem)/1.22 var(--display); letter-spacing: -0.025em; max-width: 30ch; }
 .statement em { font-style: normal; color: var(--accent); }
 @supports (animation-timeline: view()) {
   .statement { animation: ink linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
@@ -137,9 +137,18 @@ section[id] { scroll-margin-top: -1rem; }
 .site:nth-child(3), .site:nth-child(4) { grid-column: span 5; }
 .shot { display: block; position: relative; height: clamp(220px, 28vw, 370px); border-radius: 6px; overflow: hidden; background: var(--raise); }
 .site:first-child .shot { height: clamp(220px, 42vw, 540px); }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0; transition: opacity 0.6s, transform 1.2s var(--ease); }
-.shot img.on { opacity: 1; }
-.shot:hover img { transform: scale(1.04); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: object-position 1s var(--ease); }
+.shot:hover img, .shot:focus-visible img { object-position: 50% 100%; transition: object-position 9s linear; }
+.shot { border: 1px solid var(--line); transition: translate 0.5s var(--ease), border-color 0.3s; }
+.shot:hover { translate: 0 -6px; border-color: var(--accent); }
+.hint { color: var(--soft); margin: -1.75rem 0 2.25rem; }
+/* phones have no hover: pan while the page is scrolled instead */
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    .shot img { animation: pan linear both; animation-timeline: view(); animation-range: cover 20% cover 85%; }
+  }
+}
+@keyframes pan { from { object-position: 50% 0; } to { object-position: 50% 100%; } }
 .site-info { padding-top: 1.1rem; }
 .site h3 small { display: inline-block; margin-left: 0.75rem; vertical-align: 0.2em; font: 500 0.8rem var(--body); letter-spacing: 0; padding: 0.15rem 0.6rem; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
 
@@ -164,7 +173,8 @@ section[id] { scroll-margin-top: -1rem; }
 .contact { margin-top: clamp(5rem, 11vw, 9rem); background: var(--ink); color: var(--bg); padding-block: clamp(5rem, 11vw, 8rem) 2rem; }
 .contact h2 { font-size: clamp(2.8rem, 8vw, 6.5rem); font-weight: 800; letter-spacing: -0.045em; max-width: 11ch; }
 .mail { display: inline-block; font: 500 clamp(1.05rem, 3.4vw, 2.2rem) var(--display); overflow-wrap: anywhere; text-underline-offset: 8px; text-decoration-thickness: 2px; }
-.legal { margin-top: 5rem; font-size: 0.9rem; opacity: 0.7; }
+.legal { display: flex; justify-content: space-between; margin-top: 5rem; font-size: 0.9rem; opacity: 0.75; }
+.legal button { font-size: inherit; text-decoration: underline; text-underline-offset: 4px; }
 
 /* scroll-in */
 [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
