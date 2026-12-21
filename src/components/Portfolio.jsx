@@ -168,7 +168,7 @@ export default function Portfolio() {
           PORTFOLIO
         </h2>
 
-        <div className="p-item-container mb-[1.25rem] flex justify-between items-center flex-wrap gap-5">
+        <div className="p-item-container mb-[1.25rem] flex justify-center items-center flex-wrap gap-5">
           {projects.map((project, index) => (
             <div
               key={index}
