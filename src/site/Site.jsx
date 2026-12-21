@@ -1,8 +1,13 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { Lean, Magnet, Progress, Rise, ScrollWords, Tilt, Title } from "./Fx";
 import { Hero, Journey } from "./Journey";
 import launchdesk from "../assets/images/launchdesk/launchdesk.webp";
 import ahmed from "../assets/images/ahmedwajid2.png";
 import { jobs, links, skills } from "./data";
+
+// three.js is large, so it loads after the page is on screen
+const Universe = lazy(() => import("./Universe"));
 
 const NAV = ["About", "Experience", "Work", "Apps", "Skills", "Contact"];
 
@@ -115,18 +120,24 @@ export default function Site() {
   const ticker = skills.flatMap(([, list]) => list).slice(0, 16);
 
   return (
-    <>
-      <div className="progress" />
+    <MotionConfig reducedMotion="user">
+      <Suspense fallback={null}>
+        <Universe />
+      </Suspense>
+      <Progress />
       <Header />
 
       <main id="top">
         <Hero>
           <p>I build apps for Shopify and the web.</p>
           <div className="actions">
-            <button type="button" className="btn" onClick={() => go("work")}>
+            <Magnet>
+              <button type="button" className="btn" onClick={() => go("work")}>
               See my work
             </button>
-            <a
+            </Magnet>
+            <Magnet>
+              <a
               className="btn ghost"
               href={links.resume}
               target="_blank"
@@ -134,30 +145,35 @@ export default function Site() {
             >
               Resume
             </a>
+            </Magnet>
           </div>
         </Hero>
 
         <div className="ticker" aria-hidden="true">
+          <Lean>
           <div>
             {[...ticker, ...ticker].map((name, n) => (
               <span key={n}>{name}</span>
             ))}
           </div>
+          </Lean>
         </div>
 
         <section id="about" className="wrap section">
-          <p className="statement">
-            I’m self-taught. I started with landing pages in HTML, CSS and
-            JavaScript, moved on to React and Node, and{" "}
-            <em>now build Shopify apps</em>. I care about clean code and screens
-            that are easy to use.
-          </p>
+          <ScrollWords
+            parts={[
+              ["I’m self-taught. I started with landing pages in HTML, CSS and JavaScript, moved on to React and Node, and"],
+              ["now build Shopify apps.", true],
+              ["I care about clean code and screens that are easy to use."],
+            ]}
+          />
         </section>
 
         <section id="experience" className="wrap section">
-          <h2 data-reveal>Experience</h2>
+          <Title>Experience</Title>
           {jobs.map((job) => (
             <article className="job" key={job.company}>
+              <Tilt className="job-card" max={5}>
               <p className="when">{job.period}</p>
               <div>
                 <h3>{job.role}</h3>
@@ -168,6 +184,7 @@ export default function Site() {
                   ))}
                 </ul>
               </div>
+              </Tilt>
             </article>
           ))}
         </section>
@@ -175,9 +192,10 @@ export default function Site() {
         <Journey />
 
         <section id="apps" className="wrap section">
-          <h2 data-reveal>Apps I’ve built</h2>
+          <Title>Apps I’ve built</Title>
           <div className="apps">
-            <article className="app" data-reveal>
+            <Rise className="app" from={-60}>
+              <Tilt>
               <a
                 className="app-art"
                 href="https://attamishwani.github.io/LaunchDesk/"
@@ -190,6 +208,7 @@ export default function Site() {
                   loading="lazy"
                 />
               </a>
+              </Tilt>
               <h3>LaunchDesk</h3>
               <p>
                 A job portal where recruiters post jobs and job seekers search
@@ -199,13 +218,15 @@ export default function Site() {
                 live="https://attamishwani.github.io/LaunchDesk/"
                 code="https://github.com/AttaMishwani/LaunchDesk"
               />
-            </article>
-            <article className="app" data-reveal>
+            </Rise>
+            <Rise className="app" from={60} delay={0.12}>
+              <Tilt>
               <div className="app-art flow">
                 <span>A school signs up</span>
                 <span>A super admin approves it</span>
                 <span>The school admin adds students</span>
               </div>
+              </Tilt>
               <h3>School Management System</h3>
               <p>
                 A multi-school system with JWT login and roles. React, Node.js,
@@ -215,12 +236,12 @@ export default function Site() {
                 live="https://sms-school-managment-system.vercel.app"
                 code="https://github.com/AttaMishwani/SMS---School-Managment-System"
               />
-            </article>
+            </Rise>
           </div>
         </section>
 
         <section id="skills" className="wrap section">
-          <h2 data-reveal>Skills</h2>
+          <Title>Skills</Title>
           {skills.map(([group, list]) => (
             <div className="skill-row" key={group} data-reveal>
               <h3>{group}</h3>
@@ -249,8 +270,10 @@ export default function Site() {
               job: "Web SEO expert",
               text: "He understood what I needed right away, created the necessary files, and added the basic code really fast. Honestly, I didn’t have to explain much, he just got it done.",
             },
-          ].map((q) => (
-            <figure className="quote" key={q.name} data-reveal>
+          ].map((q, i) => (
+            <Rise key={q.name} delay={i * 0.12}>
+            <Tilt max={7}>
+            <figure className="quote">
               <blockquote>“{q.text}”</blockquote>
               <figcaption>
                 {q.photo ? (
@@ -264,12 +287,14 @@ export default function Site() {
                 </span>
               </figcaption>
             </figure>
+            </Tilt>
+            </Rise>
           ))}
         </section>
 
         <section id="contact" className="contact">
-          <div className="wrap" data-reveal>
-            <h2>Let’s work together.</h2>
+          <div className="wrap">
+            <Title>Let’s work together.</Title>
             <a className="mail" href={`mailto:${links.email}`}>
               {links.email}
             </a>
@@ -294,6 +319,6 @@ export default function Site() {
           </div>
         </section>
       </main>
-    </>
+    </MotionConfig>
   );
 }

@@ -61,37 +61,14 @@ export function Hero({ children }) {
   );
 }
 
-// Dots at different depths; they stream past as the journey moves.
-function drawStars(canvas, stars, travelled) {
-  const ctx = canvas.getContext("2d");
-  const { width: w, height: h } = canvas;
-  ctx.clearRect(0, 0, w, h);
-  for (const s of stars) {
-    const depth = (((s.z - travelled) % 4000) + 4000) % 4000 + 120;
-    const k = 600 / depth;
-    const x = w / 2 + s.x * k;
-    const y = h / 2 + s.y * k;
-    if (x < 0 || x > w || y < 0 || y > h) continue;
-    ctx.globalAlpha = clamp(1.2 - depth / 3600);
-    ctx.fillStyle = "#8ea6ff";
-    ctx.fillRect(x, y, clamp(k * 1.6, 1, 5), clamp(k * 1.6, 1, 5));
-  }
-}
-
 export function Journey() {
   const root = useRef(null);
-  const canvas = useRef(null);
   const cards = useRef([]);
   const [active, setActive] = useState(0);
   const [flat] = useState(reduced);
 
   useEffect(() => {
     if (flat) return;
-    const stars = Array.from({ length: 260 }, () => ({
-      x: (Math.random() - 0.5) * 4200,
-      y: (Math.random() - 0.5) * 2600,
-      z: Math.random() * 4000,
-    }));
     const travel = (sites.length - 1) * GAP + LEAD;
     let progress = 0;
 
@@ -118,14 +95,8 @@ export function Journey() {
         card.style.pointerEvents = Math.abs(z) < 120 ? "auto" : "none";
       });
       setActive(clamp(Math.round(at), 0, sites.length - 1));
-      drawStars(canvas.current, stars, progress * travel);
     };
 
-    const size = () => {
-      canvas.current.width = canvas.current.clientWidth;
-      canvas.current.height = canvas.current.clientHeight;
-      paint();
-    };
 
     const trigger = ScrollTrigger.create({
       trigger: root.current,
@@ -136,11 +107,11 @@ export function Journey() {
         paint();
       },
     });
-    size();
-    window.addEventListener("resize", size);
+    paint();
+    window.addEventListener("resize", paint);
     return () => {
       trigger.kill();
-      window.removeEventListener("resize", size);
+      window.removeEventListener("resize", paint);
     };
   }, [flat]);
 
@@ -181,7 +152,6 @@ export function Journey() {
       style={{ height: `${sites.length * 110 + 60}vh` }}
     >
       <div className="stage">
-        <canvas ref={canvas} aria-hidden="true" />
         <h2 className="journey-title">Websites</h2>
         <div className="world">
           {sites.map((s, i) => (

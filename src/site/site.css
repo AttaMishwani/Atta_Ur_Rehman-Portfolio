@@ -203,3 +203,28 @@ section[id] { scroll-margin-top: -1rem; }
 
 /* the tilted skill strip must not widen the page */
 main { overflow-x: clip; }
+
+/* ---------- particle universe ---------- */
+.universe { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.universe canvas { display: block; }
+main { position: relative; z-index: 1; }
+.section, .hero-foot, .journey-title { text-shadow: 0 2px 18px var(--bg); }
+.progress { transform-origin: 0 50%; animation: none; width: 100%; }
+.magnet { display: inline-block; }
+.tilt { position: relative; transform-style: preserve-3d; }
+.glare { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.tilt:hover > .glare { opacity: 1; }
+.title { perspective: 700px; }
+.title .word { display: inline-block; white-space: nowrap; }
+.title i { display: inline-block; font-style: normal; transform-origin: 50% 100%; }
+.statement .strong { color: var(--accent); }
+.job { padding: 0; background: none; border: 0; box-shadow: none; display: block; }
+.job-card { background: color-mix(in srgb, var(--raise) 78%, transparent); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 -24px 60px -30px #000; }
+.quote { height: 100%; }
+/* contact: the particles spell a greeting above the text */
+.contact { background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 16%, transparent)); color: var(--ink); min-height: calc(100dvh - 68px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 36vh; }
+.contact > .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.contact h2 { font-size: clamp(2.6rem, 6vw, 4.8rem); }
+.legal { margin-top: 2.5rem; }
+.job-card { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; }
+@media (max-width: 860px) { .job-card { grid-template-columns: 1fr; gap: 1rem; } }
