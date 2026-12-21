@@ -8,7 +8,7 @@ const gh = "https://github.com/AttaMishwani";
 const pages = "https://attamishwani.github.io";
 
 export const links = {
-  resume:
+  resume:`${import.meta.env.BASE_URL}Atta_Ur_Rehman_Resume.pdf`,
     "https://drive.google.com/file/d/1gpLgsTfDYUbWzjViaZncrez5VaMYnJrC/view?usp=drive_link",
   email: "atta.rehmanmishwani@gmail.com",
   linkedin: "https://www.linkedin.com/in/atta-ur-rehman-964a58317/",
