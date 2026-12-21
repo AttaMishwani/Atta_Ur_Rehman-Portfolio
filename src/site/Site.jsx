@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { Lean, Magnet, Progress, Rise, ScrollWords, Tilt, Title } from "./Fx";
 import { Hero, Journey } from "./Journey";
+import Globe from "./Globe";
 import launchdesk from "../assets/images/launchdesk/launchdesk.webp";
 import ahmed from "../assets/images/ahmedwajid2.png";
 import { jobs, links, skills } from "./data";
@@ -242,6 +243,8 @@ export default function Site() {
 
         <section id="skills" className="wrap section">
           <Title>Skills</Title>
+          <p className="hint">Drag the globe to spin it.</p>
+          <Globe words={skills.flatMap(([, list]) => list)} />
           {skills.map(([group, list]) => (
             <div className="skill-row" key={group} data-reveal>
               <h3>{group}</h3>

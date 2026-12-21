@@ -153,6 +153,9 @@ export function Journey() {
     >
       <div className="stage">
         <h2 className="journey-title">Websites</h2>
+        <p className="ghost-name" key={`name-${site.title}`} aria-hidden="true">
+          {site.title}
+        </p>
         <div className="world">
           {sites.map((s, i) => (
             <a

@@ -107,8 +107,8 @@ const LOOK = [
   { x: 0.24, y: 0.02, s: 0.8, a: 0.5, tilt: 0, spin: 0 },
   { x: 0, y: 0, s: 1.15, a: 0.45, tilt: 0, spin: 0 },
   { x: 0.36, y: 0.3, s: 0.55, a: 0.7, tilt: 0, spin: 0 },
-  { x: 0.42, y: 0, s: 0.9, a: 0.35, tilt: 0.1, spin: 0.5 },
-  { x: 0, y: 0.3, s: 0.8, a: 1, tilt: 0, spin: 0 },
+  { x: 0.42, y: 0, s: 0.85, a: 0.24, tilt: 0.1, spin: 0.5 },
+  { x: 0, y: 0.3, s: 0.8, a: 0.65, tilt: 0, spin: 0 },
 ];
 
 const vertex = `
@@ -116,7 +116,8 @@ const vertex = `
   attribute float seed;
   uniform float uMix, uTime, uSize, uRush;
   uniform vec2 uMouse;
-  uniform float uAspect;
+  uniform float uAspect, uBirth, uShockAge;
+  uniform vec2 uShock;
   varying float vSeed;
   void main() {
     vSeed = seed;
@@ -127,6 +128,12 @@ const vertex = `
     float arc = sin(t * 3.14159);
     p += vec3(sin(seed * 91.0), cos(seed * 47.0), sin(seed * 23.0)) * arc * 2.6;
     p += vec3(sin(uTime * 0.7 + seed * 40.0), cos(uTime * 0.6 + seed * 70.0), 0.0) * 0.035;
+    // big bang: everything flies out of one point on load
+    float born = clamp(uBirth * 1.6 - seed * 0.6, 0.0, 1.0);
+    born = 1.0 - pow(1.0 - born, 4.0);
+    float twist = (1.0 - born) * 5.0;
+    p.xz = mat2(cos(twist), -sin(twist), sin(twist), cos(twist)) * p.xz;
+    p *= born;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     // the pointer pushes particles away
@@ -134,7 +141,13 @@ const vertex = `
     d.x *= uAspect;
     float near = smoothstep(0.34, 0.0, length(d));
     gl_Position.xy += normalize(d + 0.0001) * near * 0.14 * gl_Position.w;
-    gl_PointSize = uSize * (0.6 + seed * 1.1) * (1.0 + uRush + near) / -mv.z;
+    // a click sends a ring through the field
+    vec2 sd = gl_Position.xy / gl_Position.w - uShock;
+    sd.x *= uAspect;
+    float ring = exp(-pow((length(sd) - uShockAge * 1.8) * 7.0, 2.0)) * max(0.0, 1.0 - uShockAge);
+    gl_Position.xy += normalize(sd + 0.0001) * ring * 0.16 * gl_Position.w;
+    near = max(near, ring);
+    gl_PointSize = 2.4 * uSize * (0.6 + seed * 1.1) * (1.0 + uRush + near) / -mv.z;
   }
 `;
 
@@ -147,7 +160,9 @@ const fragment = `
     vec3 blue = vec3(0.45, 0.57, 1.0);
     vec3 white = vec3(0.95, 0.96, 1.0);
     vec3 color = mix(blue, white, step(0.82, vSeed));
-    gl_FragColor = vec4(color, smoothstep(0.5, 0.05, d) * uAlpha);
+    float core = smoothstep(0.21, 0.03, d);
+    float glow = pow(1.0 - d * 2.0, 2.5) * 0.22;
+    gl_FragColor = vec4(color, (core + glow) * uAlpha);
   }
 `;
 
@@ -181,6 +196,9 @@ export default function Universe() {
       uAlpha: { value: 0 },
       uMouse: { value: new THREE.Vector2(9, 9) },
       uAspect: { value: 1 },
+      uBirth: { value: 0 },
+      uShock: { value: new THREE.Vector2(9, 9) },
+      uShockAge: { value: 2 },
     };
     const material = new THREE.ShaderMaterial({
       uniforms,
@@ -205,14 +223,20 @@ export default function Universe() {
     scene.add(points);
 
     // far stars that stream towards you as you scroll
+    const starCount = phone ? 500 : 1400;
+    const starPos = new Float32Array(starCount * 6);
+    for (let i = 0; i < starCount; i++) {
+      const x = rand(30);
+      const y = rand(20);
+      const z = rand(20);
+      starPos.set([x, y, z, x, y, z - 0.07], i * 6);
+    }
     const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute(
-      "position",
-      new THREE.BufferAttribute(fill(phone ? 500 : 1400, () => [rand(30), rand(20), rand(20)]), 3)
-    );
-    const starMat = new THREE.PointsMaterial({ color: 0xaab8ff, size: 0.06, transparent: true, opacity: 0.6 });
-    const stars = [new THREE.Points(starGeo, starMat), new THREE.Points(starGeo, starMat)];
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.LineBasicMaterial({ color: 0xaab8ff, transparent: true, opacity: 0.7 });
+    const stars = [new THREE.LineSegments(starGeo, starMat), new THREE.LineSegments(starGeo, starMat)];
     scene.add(...stars);
+    let warp = 0;
 
     let halfW = 1;
     let halfH = 1;
@@ -234,6 +258,11 @@ export default function Universe() {
       pointer.y = 1 - (e.clientY / window.innerHeight) * 2;
     };
     const away = () => (pointer.x = pointer.y = 9);
+    const click = (e) => {
+      uniforms.uShock.value.set((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2);
+      uniforms.uShockAge.value = 0;
+    };
+    window.addEventListener("pointerdown", click);
     window.addEventListener("resize", size);
     window.addEventListener("pointermove", move);
     document.addEventListener("pointerleave", away);
@@ -287,7 +316,13 @@ export default function Universe() {
         lastY = window.scrollY;
         uniforms.uRush.value += (Math.min(speed / 60, 1.2) - uniforms.uRush.value) * 0.1;
         uniforms.uMix.value = f;
-        const alpha = mix("a") * (narrow && i > 0 && i < 5 ? 0.55 : 1);
+        uniforms.uBirth.value = Math.min(1, uniforms.uBirth.value + dt / 2.8);
+        uniforms.uShockAge.value = Math.min(2, uniforms.uShockAge.value + dt * 0.9);
+        warp += (Math.min(speed * 0.03, 1.6) - warp) * 0.12;
+        for (let k = 0; k < starCount; k++) starPos[k * 6 + 5] = starPos[k * 6 + 2] - 0.07 - warp;
+        starGeo.attributes.position.needsUpdate = true;
+        // dimmer while flying between shapes, so text stays readable
+        const alpha = mix("a") * (narrow && i > 0 && i < 5 ? 0.55 : 1) * (1 - 0.5 * Math.sin(Math.PI * f));
         uniforms.uAlpha.value += (alpha - uniforms.uAlpha.value) * 0.04;
         uniforms.uMouse.value.set(pointer.x, pointer.y);
 
@@ -308,6 +343,7 @@ export default function Universe() {
       dead = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", size);
+      window.removeEventListener("pointerdown", click);
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", away);
       [geometry, material, starGeo, starMat, renderer].forEach((o) => o.dispose());
