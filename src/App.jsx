@@ -1,14 +1,5 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
+import Site from "./site/Site";
 
-function App() {
-  return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
-    </HashRouter>
-  );
+export default function App() {
+  return <Site />;
 }
-
-export default App;
