@@ -1,11 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import rehman from "../assets/images/rehman.jpg";
-import rehmanportfolio from "../assets/images/rehman.jpg";
-import rehman1 from "../assets/images/rehmanportfolio.webp";
-import rehman2 from "../assets/images/rehmanportfolio3.png";
-import rehman3 from "../assets/images/rehmanportoflio4.png";
 import home from "../assets/images/home.webp";
 import home2 from "../assets/images/smarthome (2).webp";
 import home3 from "../assets/images/smarthome (1).webp";
@@ -78,14 +73,6 @@ export default function Portfolio() {
       desc: "Multi-page ecommerce site with responsive layout using HTML, CSS, and JavaScript.",
       live: "https://attamishwani.github.io/IntelStore---Ecommerce-Website/",
       link: "https://github.com/AttaMishwani/IntelStore---Ecommerce-Website",
-    },
-    {
-      img: rehman,
-      images: [rehmanportfolio, rehman1, rehman2, rehman3],
-      title: "Rehman Portfolio",
-      desc: "Responsive designer portfolio with GSAP animations, clean sections, and smooth experience.",
-      live: "https://attamishwani.github.io/Rehman-Portfolio/",
-      link: "https://github.com/AttaMishwani/Rehman-Portfolio",
     },
   ];
 
